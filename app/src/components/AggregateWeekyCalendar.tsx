@@ -2,7 +2,7 @@
 import React, { useContext, useMemo, useState } from 'react';
 import { css } from '@emotion/react';
 import _ from 'lodash';
-import { ScheduleGranularity } from '@prisma/client';
+import { ScheduleGranularity } from '../../../common/types/schedule';
 import { TypographyProps } from '@mui/material';
 import { DayView } from './DayView';
 import { HoursGuide } from './HoursGuide';

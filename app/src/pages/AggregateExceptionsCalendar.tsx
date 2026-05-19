@@ -33,6 +33,7 @@ import { AggregationType } from '../../../common/types/aggregation-type';
 import { AggregateWeeklyCalendar } from '../components/AggregateWeekyCalendar';
 import { ScheduleContext } from '../contexts/ScheduleContainer';
 import { generateDayLabels } from '../utils/day-labels';
+import { AvailabilityException } from '../../../common/types/availability-state';
 
 dayjs.extend(utc);
 dayjs.extend(dayjsTimezone);
@@ -76,19 +77,19 @@ export const AggregateExceptionsCalendar: React.FC = () => {
           getTimezoneOffset(timezone),
         );
         user.availability.exceptions
-          .map((exception) => ({
+          .map((exception: AvailabilityException) => ({
             ...exception,
             startTime: dayjs(exception.startTime).tz(user.timezone!),
             endTime: dayjs(exception.endTime).tz(user.timezone!),
           }))
-          .filter(({ startTime, endTime }) => {
+          .filter(({ startTime, endTime }: { startTime: Dayjs; endTime: Dayjs }) => {
             const endWeek = week.endOf('week');
             return (
               startTime.isBetween(week, endWeek) ||
               endTime.isBetween(week, endWeek)
             );
           })
-          .forEach(({ startTime, endTime, availability }) => {
+          .forEach(({ startTime, endTime, availability }: { startTime: Dayjs; endTime: Dayjs; availability: number }) => {
             const startDayIndex = startTime.day();
             const endDayIndex = endTime.day();
             const startTimeMs = startTime.diff(
@@ -206,7 +207,7 @@ export const AggregateExceptionsCalendar: React.FC = () => {
           availability={availabilityWithExceptions}
           labels={dayLabels}
           labelProps={dayLabelProps}
-          granularity={schedule.granularity}
+          granularity={schedule.granularity as any}
           timezone={timezone}
         />
       </Stack>

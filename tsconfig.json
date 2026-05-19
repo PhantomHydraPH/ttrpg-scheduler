@@ -1,48 +1,59 @@
 {
   "compilerOptions": {
-    "target": "es2021",
+    "target": "ES2017",
     "lib": [
       "dom",
       "dom.iterable",
-      "esnext",
-      "es2021",
+      "esnext"
     ],
     "allowJs": true,
     "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "noFallthroughCasesInSwitch": true,
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "sourceMap": true,
+    "jsx": "preserve",
+    "incremental": true,
     "jsxImportSource": "@emotion/react",
-    "declaration": true,
-    "removeComments": true,
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "outDir": "./dist",
-    "baseUrl": "./",
-    "incremental": true
-  },
-  "ts-node": {
-    "compilerOptions": {
-      "module": "commonjs",
-    }
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@/components/*": [
+        "app/src/components/*"
+      ],
+      "@/lib/*": [
+        "lib/*"
+      ],
+      "common/*": [
+        "common/*"
+      ]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
   "include": [
-    "app/src/**/*",
-    "server/**/*",
-    ".eslintrc.js",
-    "common/**/*",
-    "server_old/**/*",
+    "next-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "lib/**/*.ts",
+    "lib/**/*.tsx",
+    "common/**/*.ts",
+    "common/**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
-  "lib": [
-    "es2021"
+  "exclude": [
+    "node_modules",
+    "server",
+    "server_old",
+    ".next"
   ]
 }
