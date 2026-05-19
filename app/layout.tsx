@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
+import dynamic from 'next/dynamic'
 import './globals.css'
-import { ClientLayout } from './client-layout'
+
+const ClientLayout = dynamic(() => import('./client-layout').then(mod => mod.ClientLayout), {
+  ssr: false,
+})
 
 export const metadata: Metadata = {
   title: 'TTRPG Scheduler',
