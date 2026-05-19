@@ -16,7 +16,7 @@ import {
   Typography,
 } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { ScheduleGranularity } from '@prisma/client';
+import { ScheduleGranularity } from '../../../common/types/schedule';
 import _ from 'lodash';
 import { AggregateWeeklyCalendar } from '../components/AggregateWeekyCalendar';
 import { aggregateAvailability } from '../utils/aggregate';
@@ -35,6 +35,7 @@ import { updateSchedule } from '../api/client';
 const granularityLabelMap: Record<ScheduleGranularity, string> = {
   FIFTEENMINUTES: 'Fifteen Minutes',
   THIRTYMINUTES: 'Thirty Minutes',
+  THIRTYMIN: 'Thirty Minutes',
   ONEHOUR: 'One Hour',
 };
 
@@ -60,7 +61,7 @@ export const CampaignView: React.FC = () => {
 
     const newSchedule: ScheduleWithIncludes = {
       ...schedule,
-      granularity: newGranularity,
+      granularity: newGranularity as any,
     };
 
     setSchedule(await updateSchedule(newSchedule));

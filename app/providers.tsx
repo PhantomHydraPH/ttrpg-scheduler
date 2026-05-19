@@ -1,13 +1,7 @@
 'use client'
 
-import { ThemeProvider, CssBaseline } from '@mui/material'
-import { darkTheme } from './src/themes/dark'
+import React from 'react'
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeProvider theme={darkTheme}>
-      <CssBaseline />
-      {children}
-    </ThemeProvider>
-  )
+  return <>{children}</>
 }

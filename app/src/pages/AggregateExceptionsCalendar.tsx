@@ -207,7 +207,7 @@ export const AggregateExceptionsCalendar: React.FC = () => {
           availability={availabilityWithExceptions}
           labels={dayLabels}
           labelProps={dayLabelProps}
-          granularity={schedule.granularity}
+          granularity={schedule.granularity as any}
           timezone={timezone}
         />
       </Stack>

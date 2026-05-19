@@ -3,7 +3,7 @@ import React, { useContext } from 'react';
 import { css } from '@emotion/react';
 import _ from 'lodash';
 import { Box, IconButton, Typography, TypographyProps } from '@mui/material';
-import { ScheduleGranularity } from '@prisma/client';
+import { ScheduleGranularity } from '../../../common/types/schedule';
 import { getColorFromAvailabilityState } from '../utils/availbility-states';
 import { DragContext } from '../contexts/DragContext';
 import { Availability } from '../../../common/types/availability-state';
@@ -32,6 +32,7 @@ function getBorderForTimeSegment(
 const granularityToDragStartMap: Record<ScheduleGranularity, number> = {
   ONEHOUR: 4, // This value won't ever matter
   THIRTYMINUTES: 2,
+  THIRTYMIN: 2,
   FIFTEENMINUTES: 1,
 };
 
@@ -80,12 +81,14 @@ export type DayViewProps = {
 const granularityToCellsPerHourMap: Record<ScheduleGranularity, number> = {
   ONEHOUR: 1,
   THIRTYMINUTES: 2,
+  THIRTYMIN: 2,
   FIFTEENMINUTES: 4,
 };
 
 const granularityToCellHeightMap: Record<ScheduleGranularity, number> = {
   ONEHOUR: 26,
   THIRTYMINUTES: 12,
+  THIRTYMIN: 12,
   FIFTEENMINUTES: 5,
 };
 

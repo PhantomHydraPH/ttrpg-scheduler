@@ -1,5 +1,5 @@
-import { Schedule } from '@prisma/client'
 import { ScheduleWithIncludes } from 'common/types/user'
+import { Schedule } from 'common/types/schedule'
 
 // Use relative paths - works both in development and production
 const API_ROOT = '/api/'
